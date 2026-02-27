@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "gardenP",
-    "slug": "gardenP",
+    "name": "Paxton and Li'l Pea's Garden",
+    "slug": "paxtons-garden-lil-pea",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,7 +13,13 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sdix.gardenP",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app uses your location to provide personalized planting suggestions based on your climate and growing zone.",
+        "NSCameraUsageDescription": "This app uses the camera to analyze your garden plants and provide AI-powered care recommendations.",
+        "NSMicrophoneUsageDescription": "This app may use the microphone when recording video of your garden."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -21,10 +27,40 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.sdix.gardenP"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-location",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Paxton and Li'l Pea's Garden to access your camera to analyze garden plants and provide care recommendations.",
+          "microphonePermission": "Allow Paxton and Li'l Pea's Garden to access your microphone for video recording."
+        }
+      ]
+    ]
   }
 }
