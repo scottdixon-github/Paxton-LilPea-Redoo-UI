@@ -1,6 +1,11 @@
 import { API_KEYS, FEATURES } from '../config/apiKeys';
 import { getCurrentLocation, getPlantingAdviceByZone, LocationData } from './locationService';
 import { searchPlants, getPlantDetails } from './plantApi';
+import { JournalEntry } from './journalStorage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const AI_INSIGHT_CACHE_KEY = '@garden_pea_ai_insight_cache';
+const AI_INSIGHT_TIMESTAMP_KEY = '@garden_pea_ai_insight_timestamp';
 
 // OpenAI API configuration
 const OPENAI_API_KEY = API_KEYS.OPENAI;
@@ -128,6 +133,88 @@ export async function getAIResponse(
     console.error('AI Service error:', error);
     return getFallbackResponse(userMessage, locationContext, zoneAdvice);
   }
+}
+
+export async function getJournalAIInsight(entries: JournalEntry[]): Promise<string | null> {
+  if (!FEATURES.USE_OPENAI || !OPENAI_API_KEY) {
+    return null;
+  }
+
+  if (!entries.length) {
+    return 'No journal entries yet. Start logging observations and emotions to receive personalized reflections.';
+  }
+
+  // Check if we have a cached insight that's less than 24 hours old
+  try {
+    const cachedInsight = await AsyncStorage.getItem(AI_INSIGHT_CACHE_KEY);
+    const cachedTimestamp = await AsyncStorage.getItem(AI_INSIGHT_TIMESTAMP_KEY);
+    
+    if (cachedInsight && cachedTimestamp) {
+      const lastUpdate = parseInt(cachedTimestamp, 10);
+      const now = Date.now();
+      const hoursSinceUpdate = (now - lastUpdate) / (1000 * 60 * 60);
+      
+      if (hoursSinceUpdate < 24) {
+        console.log(`Using cached AI insight (${Math.round(hoursSinceUpdate)} hours old)`);
+        return cachedInsight;
+      }
+    }
+  } catch (error) {
+    console.warn('Failed to check AI insight cache:', error);
+  }
+
+  // Fetch new insight from OpenAI
+  const recentEntries = entries
+    .slice(-5)
+    .map((entry) => `${entry.date}: ${entry.title} — ${entry.content.substring(0, 160)}${entry.content.length > 160 ? '…' : ''}`)
+    .join('\n');
+
+  const payload: ConversationMessage[] = [
+    {
+      role: 'system',
+      content:
+        "You are Lil' Pea, a mindful gardening companion. Review journal entries and offer three bullet feedback points combining gardening care reminders and emotional support. Keep it warm, under 90 words.",
+    },
+    {
+      role: 'user',
+      content: `Here are recent journal entries:\n${recentEntries}\n\nPlease provide observations, care tips, and encouragement.`,
+    },
+  ];
+
+  const response = await fetch(OPENAI_API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${OPENAI_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: 'gpt-3.5-turbo',
+      messages: payload,
+      max_tokens: 170,
+      temperature: 0.7,
+    }),
+  });
+
+  if (!response.ok) {
+    console.warn('OpenAI journal insight failed');
+    return null;
+  }
+
+  const data = await response.json();
+  const newInsight = data.choices[0]?.message?.content?.trim() || null;
+
+  // Cache the new insight with current timestamp
+  if (newInsight) {
+    try {
+      await AsyncStorage.setItem(AI_INSIGHT_CACHE_KEY, newInsight);
+      await AsyncStorage.setItem(AI_INSIGHT_TIMESTAMP_KEY, Date.now().toString());
+      console.log('Cached new AI insight');
+    } catch (error) {
+      console.warn('Failed to cache AI insight:', error);
+    }
+  }
+
+  return newInsight;
 }
 
 function extractPlantQuery(message: string): string | null {

@@ -23,28 +23,28 @@ const features = [
     icon: '🌱',
     title: 'Smart Garden Planning',
     description: 'Design your perfect garden with AI-powered plant recommendations.',
-    tab: 'garden', // Navigate to garden tab
+    tab: 'garden',
   },
   {
     id: 'f2',
-    icon: '🧘',
-    title: 'Mindful Routines',
-    description: 'Daily mindfulness practices connected to your garden care.',
-    tab: 'mindful', // Navigate to mindful tab
+    icon: '📚',
+    title: 'Gardening Tutorials',
+    description: 'Step-by-step guides for composting, pruning, pest control, and more.',
+    tab: 'tutorials',
   },
   {
     id: 'f3',
-    icon: '📊',
-    title: 'Growth Tracking',
-    description: 'Monitor soil health, moisture levels, and plant progress.',
-    tab: 'garden', // Navigate to garden tab (future feature)
+    icon: '�',
+    title: 'Seasonal Planting Guide',
+    description: 'Zone-specific recommendations on what to plant and when.',
+    tab: 'seasonal',
   },
   {
     id: 'f4',
-    icon: '🌿',
-    title: 'Nutrient Management',
-    description: 'Optimize your garden ecosystem with precision scheduling.',
-    tab: 'garden', // Navigate to garden tab (future feature)
+    icon: '🧘',
+    title: 'Mindful Routines',
+    description: 'Daily mindfulness practices connected to your garden care.',
+    tab: 'mindful',
   },
 ];
 

@@ -96,19 +96,47 @@ export async function getCurrentLocation(): Promise<LocationData | null> {
 }
 
 export function calculateHardinessZone(latitude: number): string {
-  // Simplified USDA hardiness zone calculation based on latitude
-  // This is approximate - real zones depend on many factors
+  // USDA hardiness zone calculation based on latitude
+  // This is approximate - real zones depend on elevation, proximity to water, and microclimates
   const absLat = Math.abs(latitude);
   
-  if (absLat < 25) return '10-11';
-  if (absLat < 30) return '9-10';
-  if (absLat < 35) return '8-9';
-  if (absLat < 40) return '7-8';
-  if (absLat < 45) return '6-7';
-  if (absLat < 50) return '5-6';
-  if (absLat < 55) return '4-5';
-  if (absLat < 60) return '3-4';
-  return '1-3';
+  // Tropical zones (South Florida, Hawaii)
+  if (absLat < 26) return '10b';
+  if (absLat < 28) return '10a';
+  
+  // Coastal South (Charleston SC ~32.8°, Savannah GA, coastal NC/SC)
+  if (absLat < 31) return '9b';
+  if (absLat < 34) return '9a';
+  
+  // Deep South to Mid-South (Atlanta, Birmingham, Memphis)
+  if (absLat < 35.5) return '8b';
+  if (absLat < 37) return '8a';
+  
+  // Upper South to Lower Midwest (Nashville, Louisville, southern VA)
+  if (absLat < 38.5) return '7b';
+  if (absLat < 40) return '7a';
+  
+  // Mid-Atlantic to Lower Midwest (Philadelphia, Indianapolis, Kansas City)
+  if (absLat < 41) return '6b';
+  if (absLat < 42.5) return '6a';
+  
+  // Northern states (Chicago, Boston, Minneapolis)
+  if (absLat < 43.5) return '5b';
+  if (absLat < 45) return '5a';
+  
+  // Upper Midwest to Northern New England
+  if (absLat < 46.5) return '4b';
+  if (absLat < 48) return '4a';
+  
+  // Northern border states and Canada
+  if (absLat < 50) return '3b';
+  if (absLat < 52) return '3a';
+  
+  // Far north
+  if (absLat < 55) return '2b';
+  if (absLat < 58) return '2a';
+  
+  return '1a';
 }
 
 export async function getLocationForPlanting(): Promise<string> {
@@ -139,15 +167,25 @@ export async function getLocationForPlanting(): Promise<string> {
 
 export function getPlantingAdviceByZone(zone: string): string {
   const zoneAdvice: { [key: string]: string } = {
-    '10-11': 'Your warm climate supports year-round growing. Focus on heat-tolerant vegetables like tomatoes, peppers, and eggplant. Plant tropical fruits and citrus.',
-    '9-10': 'Long growing season perfect for tomatoes, peppers, squash, and beans. Plant citrus trees and avocados. Protect from occasional frost.',
-    '8-9': 'Great for most vegetables including tomatoes, peppers, and corn. Plant fruit trees like apples and peaches. Extend season with row covers.',
-    '7-8': 'Ideal for diverse gardening. Grow cool-season crops in spring/fall and warm-season in summer. Perfect for berries, apples, and most vegetables.',
-    '6-7': 'Classic four-season gardening. Start seeds indoors, plant after last frost. Great for root vegetables, brassicas, and hardy fruit trees.',
-    '5-6': 'Shorter growing season. Focus on cool-season crops and fast-maturing varieties. Use cold frames and greenhouses to extend season.',
-    '4-5': 'Very short growing season. Choose cold-hardy varieties, use season extenders. Focus on root vegetables, kale, and other hardy greens.',
-    '3-4': 'Challenging climate. Use greenhouse for most crops. Focus on cold-hardy vegetables like potatoes, carrots, and cabbage.',
-    '1-3': 'Arctic conditions. Greenhouse growing essential. Focus on cold-hardy greens and root vegetables in protected environments.',
+    '10b': 'Tropical climate with year-round growing. Grow tropical fruits, citrus, and heat-loving vegetables continuously.',
+    '10a': 'Near-tropical climate. Year-round vegetable production possible. Excellent for citrus, avocados, and tropical plants.',
+    '9b': 'Very long growing season (300+ days). Multiple plantings of tomatoes, peppers, and squash. Citrus thrives here.',
+    '9a': 'Extended growing season (280-300 days). Perfect for tomatoes, peppers, eggplant, and okra. Plant cool-season crops in fall/winter. Citrus and figs do well.',
+    '8b': 'Long growing season. Great for most vegetables. Plant cool-season crops in early spring and fall. Peaches, pecans, and figs thrive.',
+    '8a': 'Excellent for diverse gardening. Two planting seasons for many crops. Grow apples, peaches, and most vegetables.',
+    '7b': 'Four-season gardening. Start warm-season crops after last frost. Cool-season crops in spring/fall. Perfect for berries and stone fruits.',
+    '7a': 'Classic temperate gardening. Distinct seasons allow for crop rotation. Great for apples, pears, and all common vegetables.',
+    '6b': 'Moderate growing season. Start seeds indoors. Focus on cold-hardy varieties. Excellent for root vegetables and brassicas.',
+    '6a': 'Shorter growing season. Use season extenders. Choose fast-maturing varieties. Great for potatoes, carrots, and leafy greens.',
+    '5b': 'Limited growing season. Cold frames extend season. Focus on cool-season crops and hardy varieties.',
+    '5a': 'Short growing season. Greenhouse recommended for warm-season crops. Excel with cold-hardy vegetables.',
+    '4b': 'Very short season. Use greenhouses and cold frames. Focus on quick-maturing, cold-tolerant varieties.',
+    '4a': 'Challenging climate. Protected growing essential. Choose ultra-hardy varieties and use season extension.',
+    '3b': 'Extreme cold. Greenhouse growing recommended. Focus on cold-hardy greens and root vegetables.',
+    '3a': 'Severe climate. Greenhouse essential for most crops. Specialize in arctic-hardy varieties.',
+    '2b': 'Arctic conditions. Year-round greenhouse required. Limited outdoor growing window.',
+    '2a': 'Extreme arctic. Controlled environment necessary. Focus on microgreens and protected cultivation.',
+    '1a': 'Polar climate. Indoor/greenhouse growing only. Specialized arctic agriculture techniques required.',
   };
 
   return zoneAdvice[zone] || 'Consult local extension office for planting recommendations specific to your area.';

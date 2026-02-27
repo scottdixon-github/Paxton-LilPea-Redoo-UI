@@ -24,7 +24,8 @@ import { IntroExperience } from './src/screens/OnboardingFlow';
 import { JournalScreen } from './src/screens/JournalScreen';
 import { LocationWeatherScreen } from './src/screens/LocationWeatherScreen';
 import { MindfulScreen } from './src/screens/MindfulScreen';
-import { ProfileScreen } from './src/screens/ProfileScreen';
+import { SeasonalGuideScreen } from './src/screens/SeasonalGuideScreen';
+import { TutorialScreen } from './src/screens/TutorialScreen';
 import { initializeDefaultGarden } from './src/services/gardenPlannerStorage';
 import { theme } from './src/theme';
 
@@ -83,7 +84,7 @@ export default function App() {
       case 'home':
         return <HomeScreen onNavigate={setActiveTab} />;
       case 'garden':
-        return <GardenPlannerScreen onBack={() => setActiveTab('home')} />;
+        return <GardenPlannerScreen onBack={() => setActiveTab('home')} onNavigate={setActiveTab} />;
       case 'weather':
         return <LocationWeatherScreen onBack={() => setActiveTab('home')} />;
       case 'ai':
@@ -92,6 +93,10 @@ export default function App() {
         return <JournalScreen onBack={() => setActiveTab('home')} />;
       case 'mindful':
         return <MindfulScreen />;
+      case 'tutorials':
+        return <TutorialScreen onBack={() => setActiveTab('home')} />;
+      case 'seasonal':
+        return <SeasonalGuideScreen onBack={() => setActiveTab('home')} />;
       default:
         return <HomeScreen onNavigate={setActiveTab} />;
     }

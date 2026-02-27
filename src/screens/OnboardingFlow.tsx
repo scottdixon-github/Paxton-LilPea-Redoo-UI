@@ -244,6 +244,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: theme.colors.Accent,
     marginBottom: 12,
+    textAlign: 'center',
   },
   splashTitle: {
     fontFamily: theme.fonts.headings.family,
@@ -323,6 +324,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: theme.colors.Accent,
     marginBottom: 10,
+    textAlign: 'center',
   },
   slideTitle: {
     fontFamily: theme.fonts.headings.family,
@@ -358,6 +360,7 @@ const styles = StyleSheet.create({
     fontFamily: theme.fonts.telemetry.family,
     fontSize: 13,
     color: theme.colors.TextPrimary,
+    textAlign: 'center',
   },
   progressRow: {
     flexDirection: 'row',

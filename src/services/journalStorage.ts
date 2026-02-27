@@ -43,6 +43,7 @@ export type JournalEntry = {
   };
   createdAt: number;
   updatedAt?: number;
+  aiFeedback?: string;
 };
 
 const JOURNAL_STORAGE_KEY = '@garden_pea_journal_v2';

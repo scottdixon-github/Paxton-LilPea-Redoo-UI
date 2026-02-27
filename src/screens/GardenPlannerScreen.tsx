@@ -65,7 +65,7 @@ const MAX_GRID_CELLS = 24;
 
 
 
-export function GardenPlannerScreen({ onBack }: { onBack: () => void }) {
+export function GardenPlannerScreen({ onBack, onNavigate }: { onBack: () => void; onNavigate?: (tab: string) => void }) {
   const [isImmersive, setIsImmersive] = useState(false);
   const [efficiencyScore, setEfficiencyScore] = useState<EfficiencyScore | null>(null);
   const [, setSuggestions] = useState<SuggestedChange[]>([]);
@@ -1596,6 +1596,17 @@ export function GardenPlannerScreen({ onBack }: { onBack: () => void }) {
                 </View>
               </View>
               <View style={styles.headerRightProf}>
+                {onNavigate && (
+                  <Pressable 
+                    style={styles.seasonalGuideButton} 
+                    onPress={() => {
+                      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                      onNavigate('seasonal');
+                    }}
+                  >
+                    <Text style={styles.seasonalGuideText}>📅</Text>
+                  </Pressable>
+                )}
                 <Pressable style={styles.iconButtonProf} onPress={handleFitToScreen}>
                   <Maximize2 size={20} color={theme.colors.TextPrimary} />
                 </Pressable>
@@ -1841,6 +1852,17 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.8)',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  seasonalGuideButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(255,255,255,0.8)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  seasonalGuideText: {
+    fontSize: 18,
   },
   efficiencyBadgeProf: {
     backgroundColor: theme.colors.Accent,

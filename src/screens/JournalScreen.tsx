@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
   Animated,
@@ -32,6 +32,7 @@ import {
   updateJournalEntry,
   WeatherData,
 } from '../services/journalStorage';
+import { getJournalAIInsight } from '../services/aiService';
 import { theme } from '../theme';
 
 const moodEmojis: Record<string, string> = {
@@ -100,7 +101,7 @@ export function JournalScreen({ onBack }: { onBack: () => void }) {
   const [focusMode, setFocusMode] = useState(false);
 
   const fadeAnim = useMemo(() => new Animated.Value(0), []);
-  const autoSaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const autoSaveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     loadEntries();
@@ -123,17 +124,6 @@ export function JournalScreen({ onBack }: { onBack: () => void }) {
     }
 
     autoSaveTimeoutRef.current = setTimeout(() => {
-      // Auto-save draft to local storage
-      const draft = {
-        title,
-        content,
-        type: selectedType,
-        mood: selectedMood,
-        tags: selectedPlantTags,
-        weather,
-        prompt: currentPrompt,
-        timestamp: Date.now(),
-      };
       // In a real implementation, we'd save this to AsyncStorage
       // For now, just update the status
       setAutoSaveStatus('saved');
@@ -149,14 +139,19 @@ export function JournalScreen({ onBack }: { onBack: () => void }) {
 
   const loadEntries = async () => {
     const loaded = await getJournalEntries();
-    const stats = await getJournalStats();
     setEntries(loaded);
+
+    const [stats, insights] = await Promise.all([getJournalStats(), getJournalInsights()]);
     setJournalStats(stats);
-    
-    // Generate AI insights
-    const insights = await getJournalInsights();
-    const aiText = generateAIInsight(insights);
-    setAiInsight(aiText);
+
+    let aiText: string | null = null;
+    try {
+      aiText = await getJournalAIInsight(loaded);
+    } catch (error) {
+      console.warn('AI journal insight unavailable:', error);
+    }
+
+    setAiInsight(aiText || generateAIInsight(insights));
   };
 
   const handleSaveEntry = async () => {
@@ -317,23 +312,35 @@ export function JournalScreen({ onBack }: { onBack: () => void }) {
               <Text style={styles.subtitle}>Document your journey</Text>
             </View>
             <View style={styles.headerButtons}>
+              <View style={styles.headerIconRow}>
+                <Pressable
+                  style={styles.iconButton}
+                  onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    setScreen('insights');
+                  }}
+                >
+                  <Text style={styles.iconButtonText}>📊</Text>
+                </Pressable>
+                <Pressable
+                  style={styles.iconButton}
+                  onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    setShowSearch(!showSearch);
+                  }}
+                >
+                  <Text style={styles.iconButtonText}>🔍</Text>
+                </Pressable>
+              </View>
               <Pressable
-                style={styles.iconButton}
+                style={[styles.newEntryButton, styles.newEntryButtonCompact]}
                 onPress={() => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                  setScreen('insights');
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  resetForm();
+                  setScreen('new');
                 }}
               >
-                <Text style={styles.iconButtonText}>📊</Text>
-              </Pressable>
-              <Pressable
-                style={styles.iconButton}
-                onPress={() => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                  setShowSearch(!showSearch);
-                }}
-              >
-                <Text style={styles.iconButtonText}>🔍</Text>
+                <Text style={styles.newEntryButtonText}>+ New Entry</Text>
               </Pressable>
             </View>
           </View>
@@ -813,6 +820,16 @@ export function JournalScreen({ onBack }: { onBack: () => void }) {
                 <Text style={styles.actionButtonText}>✏️ Edit Entry</Text>
               </Pressable>
               <Pressable
+                style={[styles.actionButton, styles.primaryActionButton]}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  resetForm();
+                  setScreen('new');
+                }}
+              >
+                <Text style={styles.actionButtonText}>➕ New Entry</Text>
+              </Pressable>
+              <Pressable
                 style={[styles.actionButton, styles.shareButton]}
                 onPress={() =>
                   Share.share({
@@ -963,12 +980,39 @@ const styles = StyleSheet.create({
   },
   headerRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
   },
   headerButtons: {
+    marginLeft: 'auto',
+    alignItems: 'flex-end',
+    gap: 12,
+  },
+  headerIconRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 10,
+  },
+  newEntryButton: {
+    marginTop: 20,
+    alignSelf: 'flex-start',
+    backgroundColor: theme.colors.Accent,
+    borderRadius: 999,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    shadowColor: '#CC5833',
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+  },
+  newEntryButtonCompact: {
+    marginTop: 6,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    alignSelf: 'stretch',
+  },
+  newEntryButtonText: {
+    color: '#FFF',
+    fontFamily: theme.fonts.headings.family,
+    fontSize: 15,
+    textAlign: 'center',
   },
   iconButton: {
     width: 44,
@@ -1552,6 +1596,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
+  },
+  primaryActionButton: {
+    backgroundColor: theme.colors.Accent,
   },
   editButton: {
     backgroundColor: '#4A90E2',
