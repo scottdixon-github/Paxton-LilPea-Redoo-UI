@@ -36,14 +36,6 @@
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO",
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION",
-        "CAMERA",
-        "RECORD_AUDIO",
-        "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION",
-        "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO"
       ],
       "package": "com.sdix.gardenP"
@@ -61,6 +53,11 @@
           "microphonePermission": "Allow Paxton and Li'l Pea's Garden to access your microphone for video recording."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "07e88dce-a758-4049-834c-6ca36a6b425c"
+      }
+    }
   }
 }

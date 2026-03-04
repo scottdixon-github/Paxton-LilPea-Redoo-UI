@@ -15,7 +15,7 @@ const tabs: Tab[] = [
   { id: 'home', label: 'Home', icon: '🏠' },
   { id: 'garden', label: 'Garden', icon: '🌱' },
   { id: 'weather', label: 'Weather', icon: '🌤️' },
-  { id: 'ai', label: 'AI Chat', icon: '🤖' },
+  { id: 'ai', label: 'AI', icon: '🤖' },
   { id: 'journal', label: 'Journal', icon: '📓' },
   { id: 'mindful', label: 'Mindful', icon: '🧘' },
 ];

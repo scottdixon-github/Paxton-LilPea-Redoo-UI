@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -206,6 +206,11 @@ export function MindfulScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
+      <Image 
+        source={require('../../assets/garden-meditation.png')} 
+        style={styles.backgroundImage}
+        resizeMode="cover"
+      />
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <Text style={styles.largeTitle}>Mindful</Text>
@@ -361,6 +366,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: theme.colors.InterfaceBG,
   },
+  backgroundImage: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    width: '100%',
+    height: '100%',
+  },
   scrollView: {
     flex: 1,
   },
@@ -375,15 +389,15 @@ const styles = StyleSheet.create({
   largeTitle: {
     fontSize: 34,
     fontFamily: theme.fonts.headings.family,
-    color: theme.colors.TextPrimary,
+    color: '#FFFFFF',
     letterSpacing: -0.5,
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 15,
     fontFamily: theme.fonts.editorialAccent.family,
-    color: theme.colors.TextPrimary,
-    opacity: 0.6,
+    color: '#FFFFFF',
+    opacity: 0.8,
   },
   statsRow: {
     flexDirection: 'row',
@@ -393,33 +407,35 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderRadius: 14,
     padding: 14,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
     elevation: 2,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   statLabel: {
     fontSize: 12,
     fontFamily: theme.fonts.telemetry.family,
-    color: theme.colors.TextPrimary,
-    opacity: 0.6,
+    color: '#333333',
+    opacity: 0.8,
     marginBottom: 6,
   },
   statValue: {
     fontSize: 22,
     fontFamily: theme.fonts.headings.family,
-    color: theme.colors.TextPrimary,
+    color: '#333333',
     letterSpacing: -0.4,
   },
   statHint: {
     fontSize: 12,
     fontFamily: theme.fonts.telemetry.family,
-    color: theme.colors.TextPrimary,
-    opacity: 0.45,
+    color: '#333333',
+    opacity: 0.6,
     marginTop: 2,
   },
   section: {
@@ -435,20 +451,20 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 22,
     fontFamily: theme.fonts.headings.family,
-    color: theme.colors.TextPrimary,
+    color: '#FFFFFF',
     letterSpacing: -0.4,
   },
   sectionMeta: {
     fontSize: 12,
     fontFamily: theme.fonts.telemetry.family,
-    color: theme.colors.TextPrimary,
-    opacity: 0.6,
+    color: '#FFFFFF',
+    opacity: 0.8,
   },
   activitiesList: {
     gap: 10,
   },
   activityRow: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderRadius: 14,
     padding: 14,
     flexDirection: 'row',
@@ -456,9 +472,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.04,
-    shadowRadius: 4,
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
     elevation: 2,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   activityRowChecked: {
     borderWidth: 1,
@@ -491,15 +509,15 @@ const styles = StyleSheet.create({
   activityTitle: {
     fontSize: 16,
     fontFamily: theme.fonts.headings.family,
-    color: theme.colors.TextPrimary,
+    color: '#333333',
     letterSpacing: -0.2,
     marginBottom: 2,
   },
   activityDetail: {
     fontSize: 12,
     fontFamily: theme.fonts.telemetry.family,
-    color: theme.colors.TextPrimary,
-    opacity: 0.55,
+    color: '#333333',
+    opacity: 0.7,
     lineHeight: 16,
   },
   activityRight: {
@@ -510,8 +528,8 @@ const styles = StyleSheet.create({
   activityXp: {
     fontSize: 12,
     fontFamily: theme.fonts.telemetry.family,
-    color: theme.colors.TextPrimary,
-    opacity: 0.55,
+    color: '#333333',
+    opacity: 0.7,
   },
   activityXpChecked: {
     opacity: 0.9,
@@ -545,14 +563,16 @@ const styles = StyleSheet.create({
   },
   badge: {
     width: '48%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderRadius: 14,
     padding: 14,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.04,
-    shadowRadius: 4,
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
     elevation: 2,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   badgeEarned: {},
   badgeLocked: {
@@ -565,7 +585,7 @@ const styles = StyleSheet.create({
   badgeTitle: {
     fontSize: 14,
     fontFamily: theme.fonts.headings.family,
-    color: theme.colors.TextPrimary,
+    color: '#333333',
     letterSpacing: -0.2,
   },
   badgeTitleLocked: {
@@ -578,19 +598,21 @@ const styles = StyleSheet.create({
   loadingText: {
     fontSize: 15,
     fontFamily: theme.fonts.telemetry.family,
-    color: theme.colors.TextPrimary,
-    opacity: 0.6,
+    color: '#FFFFFF',
+    opacity: 0.8,
   },
   breathingCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(144, 238, 144, 0.8)',
     borderRadius: 16,
     padding: 24,
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
     elevation: 3,
+    borderWidth: 1,
+    borderColor: 'rgba(144, 238, 144, 0.9)',
   },
   breathingCircle: {
     width: 140,
@@ -610,7 +632,7 @@ const styles = StyleSheet.create({
   breathingPhase: {
     fontSize: 16,
     fontFamily: theme.fonts.headings.family,
-    color: theme.colors.Accent,
+    color: '#333333',
     letterSpacing: -0.2,
   },
   breathingButton: {
@@ -629,21 +651,28 @@ const styles = StyleSheet.create({
     letterSpacing: -0.2,
   },
   promptCard: {
-    backgroundColor: '#FFF9E6',
+    backgroundColor: 'rgba(255, 249, 230, 0.78)',
     borderRadius: 16,
     padding: 20,
     borderLeftWidth: 4,
     borderLeftColor: theme.colors.Accent,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 2,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   promptText: {
     fontSize: 16,
     fontFamily: theme.fonts.telemetry.family,
-    color: theme.colors.TextPrimary,
+    color: '#333333',
     lineHeight: 24,
     fontStyle: 'italic',
   },
   intentCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderRadius: 16,
     padding: 24,
     marginHorizontal: 20,
@@ -651,9 +680,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
     elevation: 3,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.2)',
   },
   intentIcon: {
     fontSize: 40,
@@ -662,7 +693,7 @@ const styles = StyleSheet.create({
   intentText: {
     fontSize: 17,
     fontFamily: theme.fonts.telemetry.family,
-    color: theme.colors.TextPrimary,
+    color: '#333333',
     textAlign: 'center',
     lineHeight: 24,
     marginBottom: 16,
@@ -687,12 +718,17 @@ const styles = StyleSheet.create({
   },
   durationButton: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderRadius: 10,
     paddingVertical: 10,
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: 'rgba(0,0,0,0.1)',
+    borderColor: 'rgba(255, 255, 255, 0.4)',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 2,
   },
   durationButtonActive: {
     backgroundColor: theme.colors.Accent + '20',
@@ -701,8 +737,8 @@ const styles = StyleSheet.create({
   durationButtonText: {
     fontSize: 14,
     fontFamily: theme.fonts.headings.family,
-    color: theme.colors.TextPrimary,
-    opacity: 0.6,
+    color: '#333333',
+    opacity: 0.8,
   },
   durationButtonTextActive: {
     color: theme.colors.Accent,
@@ -711,8 +747,8 @@ const styles = StyleSheet.create({
   breathingProgress: {
     fontSize: 13,
     fontFamily: theme.fonts.telemetry.family,
-    color: theme.colors.Accent,
+    color: '#333333',
     marginTop: 8,
-    opacity: 0.7,
+    opacity: 0.8,
   },
 });

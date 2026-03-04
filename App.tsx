@@ -17,7 +17,7 @@ import {
 } from '@expo-google-fonts/plus-jakarta-sans';
 
 import { TabBar } from './src/components/TabBar';
-import { AIChatScreen } from './src/screens/AIChatScreen';
+
 import { GardenPlannerScreen } from './src/screens/GardenPlannerScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { IntroExperience } from './src/screens/OnboardingFlow';
@@ -26,8 +26,23 @@ import { LocationWeatherScreen } from './src/screens/LocationWeatherScreen';
 import { MindfulScreen } from './src/screens/MindfulScreen';
 import { SeasonalGuideScreen } from './src/screens/SeasonalGuideScreen';
 import { TutorialScreen } from './src/screens/TutorialScreen';
+import { CommunityForumScreen } from './src/screens/CommunityForumScreen';
+import { LocalNurseryScreen } from './src/screens/LocalNurseryScreen';
+import { WorkshopsScreen } from './src/screens/WorkshopsScreen';
+
+import { PlantingCalendarScreen } from './src/screens/PlantingCalendarScreen';
+import { CompanionPlantingScreen } from './src/screens/CompanionPlantingScreen';
+import { EnhancedRemindersScreen } from './src/screens/EnhancedRemindersScreen';
+import { PhotoComparisonScreen } from './src/screens/PhotoComparisonScreen';
+
+import { AIGardenAssistantScreen } from './src/screens/AIGardenAssistantScreen';
+import { GamificationScreen } from './src/screens/GamificationScreen';
+import { SettingsScreen } from './src/screens/SettingsScreen';
+import { PlantCareGuidesScreen } from './src/screens/PlantCareGuidesScreen';
+import { SustainableGardeningScreen } from './src/screens/SustainableGardeningScreen';
 import { initializeDefaultGarden } from './src/services/gardenPlannerStorage';
 import { theme } from './src/theme';
+import { ThemeProvider } from './src/contexts/ThemeContext';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -88,7 +103,7 @@ export default function App() {
       case 'weather':
         return <LocationWeatherScreen onBack={() => setActiveTab('home')} />;
       case 'ai':
-        return <AIChatScreen onBack={() => setActiveTab('home')} />;
+        return <AIGardenAssistantScreen onBack={() => setActiveTab('home')} />;
       case 'journal':
         return <JournalScreen onBack={() => setActiveTab('home')} />;
       case 'mindful':
@@ -97,6 +112,30 @@ export default function App() {
         return <TutorialScreen onBack={() => setActiveTab('home')} />;
       case 'seasonal':
         return <SeasonalGuideScreen onBack={() => setActiveTab('home')} />;
+      case 'community':
+        return <CommunityForumScreen onBack={() => setActiveTab('home')} />;
+      case 'nurseries':
+        return <LocalNurseryScreen onBack={() => setActiveTab('home')} />;
+      case 'workshops':
+        return <WorkshopsScreen onBack={() => setActiveTab('home')} />;
+      case 'reminders':
+        return <EnhancedRemindersScreen onBack={() => setActiveTab('home')} />;
+      case 'planting-calendar':
+        return <PlantingCalendarScreen onBack={() => setActiveTab('home')} />;
+      case 'companion-planting':
+        return <CompanionPlantingScreen onBack={() => setActiveTab('home')} />;
+      case 'enhanced-reminders':
+        return <EnhancedRemindersScreen onBack={() => setActiveTab('home')} />;
+      case 'photo-comparison':
+        return <PhotoComparisonScreen onBack={() => setActiveTab('home')} />;
+      case 'gamification':
+        return <GamificationScreen onBack={() => setActiveTab('home')} />;
+      case 'settings':
+        return <SettingsScreen onBack={() => setActiveTab('home')} />;
+      case 'plant-care-guides':
+        return <PlantCareGuidesScreen onBack={() => setActiveTab('home')} />;
+      case 'sustainable-gardening':
+        return <SustainableGardeningScreen onBack={() => setActiveTab('home')} />;
       default:
         return <HomeScreen onNavigate={setActiveTab} />;
     }
@@ -105,17 +144,19 @@ export default function App() {
   return (
     <GestureHandlerRootView style={styles.rootView}>
       <SafeAreaProvider>
-        <View style={styles.container} onLayout={onLayoutRootView}>
-          {hasCompletedIntro ? (
-            <>
-              {renderScreen()}
-              <TabBar activeTab={activeTab} onTabChange={setActiveTab} />
-            </>
-          ) : (
-            <IntroExperience onSplashFinished={() => {}} onComplete={handleOnboardingComplete} />
-          )}
-          <StatusBar style="dark" />
-        </View>
+        <ThemeProvider>
+          <View style={styles.container} onLayout={onLayoutRootView}>
+            {hasCompletedIntro ? (
+              <>
+                {renderScreen()}
+                <TabBar activeTab={activeTab} onTabChange={setActiveTab} />
+              </>
+            ) : (
+              <IntroExperience onSplashFinished={() => { }} onComplete={handleOnboardingComplete} />
+            )}
+            <StatusBar style="dark" />
+          </View>
+        </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
